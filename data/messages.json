@@ -1,0 +1,18 @@
+import fs from "fs";
+import path from "path";
+
+const filePath = path.join(process.cwd(), "data/messages.json");
+
+// Ensure the folder exists
+const dir = path.dirname(filePath);
+if (!fs.existsSync(dir)) {
+  fs.mkdirSync(dir, { recursive: true });
+}
+
+// Ensure the file exists
+if (!fs.existsSync(filePath)) {
+  fs.writeFileSync(filePath, "[]", "utf-8");
+}
+
+// Now read and parse
+const messages = JSON.parse(fs.readFileSync(filePath, "utf-8"));
